@@ -22,6 +22,7 @@ The skills follow the open [Agent Skills](https://agentskills.io) standard, comp
 | [ansible-auditor](skills/ansible-auditor/SKILL.md) | Comprehensive Ansible role auditor based on Red Hat Automation Good Practices. Analyzes roles across 59 rules covering security, structure, modules, tasks, genericity, reusability, and Molecule tests. | 0.1.0 |
 | [zabbix-template-generator](skills/zabbix-template-generator/SKILL.md) | Generates complete, importable Zabbix 7.0 YAML templates from Prometheus metrics endpoints. Covers counters, gauges, histograms, summaries, and production-validated preprocessing pipelines. | 0.1.0 |
 | [zabbix-runbook-generator](skills/zabbix-runbook-generator/SKILL.md) | Generates a complete operational runbook in French (Markdown) from a Zabbix 7.0 YAML template. Documents items, triggers with diagnostic procedures, and post-configuration verification steps. | 0.1.0 |
+| [velero-inspector](skills/velero-inspector/SKILL.md) | Inspects and troubleshoots Kubernetes Velero backups with read-only diagnostics. Lists backups, inspects backup details, and diagnoses failures (stuck backups, storage errors, RBAC issues, resource constraints, volume snapshot failures). | 0.1.0 |
 
 ## Prerequisites
 
@@ -79,6 +80,41 @@ pipx install checkov
 | [checkov](https://www.checkov.io/) | Security and compliance scanning | [Policies](https://www.checkov.io/5.Policy%20Index/ansible.html) |
 
 **Note**: If a tool is not installed, the skill will indicate it in the audit report and continue with the other available tools.
+
+### velero-inspector
+
+This skill provides read-only inspection and diagnostics for Kubernetes Velero backups. It requires:
+
+- **velero** CLI installed locally and in PATH
+- **kubectl** configured with access to the Kubernetes cluster where Velero is deployed
+- Velero must be installed in the `velero` namespace (standard deployment)
+
+The skill uses these tools to:
+
+- Query backup status and details
+- Inspect pod logs and resource usage
+- Check storage location and snapshot provider status
+- Verify RBAC permissions
+- Diagnose root causes of backup failures
+
+#### Installation with mise (Recommended)
+
+```bash
+mise use -g velero
+mise use -g kubectl
+```
+
+Or manually:
+
+```bash
+# Install velero CLI
+curl -L https://github.com/vmware-tanzu/velero/releases/download/v1.13.2/velero-v1.13.2-linux-amd64.tar.gz | tar xz
+sudo mv velero-v1.13.2-linux-amd64/velero /usr/local/bin/
+
+# kubectl is usually already installed with your cloud provider CLI
+```
+
+**Note**: This skill is read-only and performs diagnostic operations only. It does not create, delete, or modify backups.
 
 ## Installation
 
